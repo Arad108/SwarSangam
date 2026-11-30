@@ -1,0 +1,23 @@
+# Runtime data and user media
+/storage/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/.cache/
+
+# Node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local config
+.env
+.env.local
+/local.env
+
+# Claude Code personal settings
+.claude/settings.local.json

@@ -1,0 +1,89 @@
+/* Scan only the frontend sources for class names. */
+@import "tailwindcss" source("../");
+
+@theme {
+  --color-ink: #0b0908;
+  --color-surface: #15110f;
+  --color-raised: #1f1915;
+  --color-line: #362c24;
+  --color-cream: #f4ece1;
+  --color-muted: #a89a8a;
+  --color-saffron: #f59a2e;
+  --color-ember: #d9571e;
+  --color-danger: #f2756a;
+
+  --font-sans: "Inter Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --font-display: "Tiro Devanagari Hindi", "Noto Sans Devanagari Variable", Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(217 87 30 / 0.18), transparent 70%),
+    var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms, background-color 150ms;
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+@utility btn-primary {
+  background: linear-gradient(120deg, var(--color-saffron), var(--color-ember));
+  color: #1a0d04;
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+}
+
+@utility btn-ghost {
+  border: 1px solid var(--color-line);
+  color: var(--color-cream);
+  &:hover:not(:disabled) {
+    background: var(--color-raised);
+  }
+}
+
+/* The word being sung fills from left to right; --fill is set every frame. */
+.lyric-active {
+  --fill: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--color-saffron) var(--fill),
+    color-mix(in srgb, var(--color-cream) 85%, transparent) var(--fill)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Room for vowel signs above and below the line. */
+  padding-block: 0.25em;
+}
+
+@utility panel {
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+}

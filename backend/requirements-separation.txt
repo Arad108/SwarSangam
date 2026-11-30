@@ -1,0 +1,12 @@
+# Vocal separation with NVIDIA GPU support (about 3 GB to download, 4.5 GB installed).
+# Install into the Python named by SWARSANGAM_SEPARATION_PYTHON (see README);
+# on this PC that is D:\SwarSangam\separation-env.
+# torch/torchaudio stay on 2.8: later torchaudio releases changed audio I/O
+# in ways Demucs 4.0.1 does not expect.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.8.0+cu126
+torchaudio==2.8.0+cu126
+demucs==4.0.1
+numpy>=2.1,<3
+# Automatic lyrics timing: writes any script in Latin letters for the MMS aligner.
+uroman==1.3.1.1
